@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import { GraduationCap, Briefcase } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import profileImage from "@/assets/profile.jpg";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 
 const About = () => {
   const education = [
@@ -79,10 +81,25 @@ const About = () => {
                     My journey in software development started with a passion for
                     creating intuitive and efficient mobile applications. I
                     specialize in React Native and Flutter, building cross-platform
-                    apps that deliver seamless user experiences. When I'm not
-                    coding, I'm exploring new technologies and working on personal
-                    projects that challenge my skills.
+                    apps that deliver seamless user experiences. Right now I am
+                    working on NutriFit, my final-year project — a budget-aware
+                    diet planner for Pakistan — and I also contribute to SkillSwap
+                    and Drop4Life, two AI-powered apps built with React Native,
+                    TypeScript, Supabase and Gemini.
                   </p>
+                  <div className="flex flex-wrap gap-3 mt-6">
+                    <Button asChild>
+                      <Link to="/portfolio">See My Projects</Link>
+                    </Button>
+                    <Button asChild variant="outline">
+                      <a href="https://github.com/amerhussain1" target="_blank" rel="noopener noreferrer">
+                        My GitHub
+                      </a>
+                    </Button>
+                    <Button asChild variant="ghost">
+                      <Link to="/contact">Contact Me</Link>
+                    </Button>
+                  </div>
                 </div>
               </div>
             </CardContent>

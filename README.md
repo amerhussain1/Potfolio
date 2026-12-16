@@ -1,73 +1,60 @@
-# Welcome to your Lovable project
+# Amer Hussain — Portfolio
 
-## Project info
+Personal portfolio website of **Amer Hussain**, a React Native and Flutter app
+developer and BSCS student at the University of Central Punjab.
 
-**URL**: https://lovable.dev/projects/68d1304e-6098-43f5-8f96-9f66f2aa3dd5
+GitHub: https://github.com/amerhussain1
 
-## How can I edit this code?
+## Projects shown on the site
 
-There are several ways of editing your application.
+- **NutriFit** — budget-aware 7-day diet planner for Pakistan (final-year project)
+- **SkillSwap** — AI-powered skill exchange platform (collaboration)
+- **Drop4Life** — blood donor discovery app (collaboration)
+- **StudyMate** — AI smart study planner for university students
+- **UAG International** — car services app with English → Arabic converter
+- **School Management System** — parent app for attendance, marks and notices
+- **Autofixia** — automobile management app
+- **Loyalty Hub** — shops, offers and loyalty points web platform
+- **My Portfolio Website** — this site
+- **Railway Management System** — C++ train reservation system
+- **Tiny Tube** — kid-safe video app with parental controls
+- **Card Saver** — discount card management app
+- **Calculator App** — React Native calculator
+- **TICS Logo Design** — logo for Technology Innovation and Computing Society
+- **UniSkin** — open-source contribution (7 issues reported, all fixed and merged)
 
-**Use Lovable**
+Every project has its own detail page with pictures, features, technologies
+and a GitHub button when the code is public. All project data lives in one
+file: `src/data/projects.ts`. To add a project, add one entry there and its
+pictures under `src/assets/projects/` — it will appear in the grid and get a
+detail page automatically.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/68d1304e-6098-43f5-8f96-9f66f2aa3dd5) and start prompting.
+## Tech stack
 
-Changes made via Lovable will be committed automatically to this repo.
+- React + TypeScript + Vite
+- Tailwind CSS + shadcn-ui
+- React Router
+- Framer Motion
+- EmailJS (contact form, with an email fallback)
 
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Run locally
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+## Check and build
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```sh
+npm run typecheck
+npm run lint
+npm run build
+npm run preview
+```
 
-**Use GitHub Codespaces**
+## Deploy
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/68d1304e-6098-43f5-8f96-9f66f2aa3dd5) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+This is a single-page app, so the host must rewrite unknown paths to
+`index.html` (otherwise refreshing on `/portfolio` gives a 404).
+`vercel.json` (Vercel) and `public/_redirects` (Netlify) are already included.

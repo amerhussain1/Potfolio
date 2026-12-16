@@ -45,10 +45,14 @@ const Contact = () => {
       } else {
         console.error("EmailJS Error:", String(error));
       }
+      // Fallback so the button always works: open the visitor's email
+      // app with the message already filled in.
+      const subject = encodeURIComponent(`Portfolio message from ${formData.name}`);
+      const body = encodeURIComponent(`${formData.message}\n\nFrom: ${formData.name} <${formData.email}>`);
+      window.location.href = `mailto:amer.hussain2434@gmail.com?subject=${subject}&body=${body}`;
       toast({
-        title: "❌ Failed to send",
-        description: "Something went wrong. Please try again later.",
-        variant: "destructive",
+        title: "Opening your email app",
+        description: "Direct sending failed, so your message is ready to send by email instead.",
       });
     } finally {
       setIsSubmitting(false);
@@ -70,8 +74,8 @@ const Contact = () => {
     {
       icon: Github,
       label: "GitHub",
-      value: "github.com/Amer12-hussain",
-      href: "https://github.com/Amer12-hussain",
+      value: "github.com/amerhussain1",
+      href: "https://github.com/amerhussain1",
     },
   ];
   return (
@@ -199,8 +203,9 @@ const Contact = () => {
                           </p>
                           <a
                             href={item.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            {...(item.href.startsWith("mailto:")
+                              ? {}
+                              : { target: "_blank", rel: "noopener noreferrer" })}
                             className="font-medium hover:text-primary transition-colors"
                           >
                             {item.value}
@@ -220,9 +225,14 @@ const Contact = () => {
                   opportunities. Whether you have a question or just want to say
                   hi, feel free to reach out!
                 </p>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-muted-foreground mb-4">
                   Response time: Usually within 24 hours
                 </p>
+                <Button asChild variant="outline" className="w-full">
+                  <a href="mailto:amer.hussain2434@gmail.com">
+                    <Mail className="mr-2 h-4 w-4" /> Email Me Directly
+                  </a>
+                </Button>
               </CardContent>
             </Card>
           </motion.div>

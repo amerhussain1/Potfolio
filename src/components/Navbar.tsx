@@ -12,14 +12,27 @@ const navLinks = [
   { name: "Contact", path: "/contact" },
 ];
 export const Navbar = () => {
-  const [theme, setTheme] = useState<"light" | "dark">("dark");
+  const [theme, setTheme] = useState<"light" | "dark">(() =>
+    typeof window !== "undefined" && window.localStorage.getItem("theme") === "light"
+      ? "light"
+      : "dark"
+  );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
   useEffect(() => {
     const root = window.document.documentElement;
     root.classList.remove("light", "dark");
     root.classList.add(theme);
+    window.localStorage.setItem("theme", theme);
   }, [theme]);
+
+  // Close the mobile menu whenever the page changes.
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname]);
+
+  const isActive = (path: string) =>
+    path === "/" ? location.pathname === "/" : location.pathname.startsWith(path);
   const toggleTheme = () => {
     setTheme(theme === "dark" ? "light" : "dark");
   };
@@ -41,7 +54,7 @@ export const Navbar = () => {
                 key={link.path}
                 to={link.path}
                 className={`text-sm font-medium transition-colors hover:text-primary ${
-                  location.pathname === link.path
+                  isActive(link.path)
                     ? "text-primary"
                     : "text-muted-foreground"
                 }`}
@@ -53,6 +66,7 @@ export const Navbar = () => {
               variant="ghost"
               size="icon"
               onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
               className="ml-2"
             >
               {theme === "dark" ? (
@@ -67,6 +81,7 @@ export const Navbar = () => {
             <Button
               variant="ghost"
               size="icon"
+              aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
               onClick={toggleTheme}
             >
               {theme === "dark" ? (
@@ -78,6 +93,8 @@ export const Navbar = () => {
             <Button
               variant="ghost"
               size="icon"
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               {mobileMenuOpen ? (
@@ -101,7 +118,7 @@ export const Navbar = () => {
                 to={link.path}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block py-2 text-sm font-medium transition-colors hover:text-primary ${
-                  location.pathname === link.path
+                  isActive(link.path)
                     ? "text-primary"
                     : "text-muted-foreground"
                 }`}

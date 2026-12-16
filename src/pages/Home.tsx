@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Github } from "lucide-react";
+import { projects } from "@/data/projects";
 import profileImage from "@/assets/profile.jpg";
 import heroBg from "@/assets/hero-bg.jpg";
 const Home = () => {
@@ -32,21 +33,23 @@ const Home = () => {
                 <span className="gradient-text">Amer Hussain</span>
               </h1>
               <p className="text-xl md:text-2xl text-muted-foreground mb-8">
-                Building smooth, user-friendly experiences by day — and chasing
-                personal projects by night.
+                React Native & Flutter app developer building AI-powered mobile apps — currently working on NutriFit, my final-year project at UCP.
               </p>
               <div className="flex flex-wrap gap-4 justify-center lg:justify-start">
-                <Link to="/portfolio">
-                  <Button size="lg" className="hero-gradient glow-effect">
+                <Button asChild size="lg" className="hero-gradient glow-effect">
+                  <Link to="/portfolio">
                     View My Work
                     <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
-                </Link>
-                <Link to="/contact">
-                  <Button size="lg" variant="outline">
-                    Contact Me
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <Link to="/contact">Contact Me</Link>
+                </Button>
+                <Button asChild size="lg" variant="ghost">
+                  <a href="https://github.com/amerhussain1" target="_blank" rel="noopener noreferrer">
+                    <Github className="mr-2 h-5 w-5" /> GitHub
+                  </a>
+                </Button>
               </div>
             </motion.div>
             <motion.div
@@ -72,10 +75,10 @@ const Home = () => {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
-              { number: "5+", label: "Months Experience" },
-              { number: "5+", label: "Projects Completed" },
-              { number: "4+", label: "Technologies Mastered" },
-              { number: "100%", label: "Client Satisfaction" },
+              { number: `${projects.length}`, label: "Projects in Portfolio" },
+              { number: "2", label: "Mobile Frameworks (RN + Flutter)" },
+              { number: "2026", label: "FYP — NutriFit" },
+              { number: "UCP", label: "BSCS Student" },
             ].map((stat, index) => (
               <motion.div
                 key={index}

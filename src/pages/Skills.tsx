@@ -7,9 +7,10 @@ const Skills = () => {
       category: "Mobile Development",
       icon: Smartphone,
       skills: [
-        { name: "React Native" },
+        { name: "React Native (CLI + TypeScript)" },
         { name: "Flutter" },
-        { name: "Firebase Integration" },
+        { name: "React Navigation" },
+        { name: "Redux Toolkit / TanStack Query" },
       ],
     },
     {
@@ -25,10 +26,11 @@ const Skills = () => {
       category: "Backend & Database",
       icon: Database,
       skills: [
+        { name: "Supabase (Postgres, Auth, RLS, Edge Functions)" },
         { name: "Firebase" },
-        { name: "Supabase" },
+        { name: "Gemini AI Integration" },
         { name: "REST APIs" },
-        { name: "SQL" },
+        { name: "SQL / PostGIS" },
       ],
     },
     {
@@ -37,6 +39,7 @@ const Skills = () => {
       skills: [
         { name: "Git & GitHub" },
         { name: "VS Code" },
+        { name: "React + Vite + Tailwind CSS" },
         { name: "Figma" },
       ],
     },

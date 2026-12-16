@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { Smartphone, Palette, Database, Zap, Shield, LineChart } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 
 const Services = () => {
   const services = [
@@ -34,7 +36,8 @@ const Services = () => {
       description:
         "Connect your app to powerful backend services, databases, and APIs for data persistence and real-time updates.",
       features: [
-        "Firebase Integration",
+        "Supabase + Firebase Integration",
+        "Gemini AI Features",
         "REST API Integration",
         "Database Setup",
         "Real-time Data Sync",
@@ -150,14 +153,14 @@ const Services = () => {
                 Let's discuss how I can help bring your app idea to life with
                 cutting-edge technology and exceptional user experience.
               </p>
-              <motion.a
-                href="/contact"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="inline-block px-8 py-3 bg-primary text-primary-foreground font-semibold rounded-lg hover:opacity-90 transition-opacity"
-              >
-                Get In Touch
-              </motion.a>
+              <div className="flex flex-wrap justify-center gap-3">
+                <Button asChild size="lg">
+                  <Link to="/contact">Get In Touch</Link>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <Link to="/portfolio">See Examples of My Work</Link>
+                </Button>
+              </div>
             </CardContent>
           </Card>
         </motion.div>
